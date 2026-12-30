@@ -33,7 +33,7 @@ const folds = [...document.querySelectorAll('.part')].map(part => {
   const h = part.querySelector('h2'), b = document.createElement('button');
   b.type = 'button'; b.append(...h.childNodes); h.append(b);
   const set = open => { part.classList.toggle('shut', !open); b.setAttribute('aria-expanded', open); };
-  set(['details', 'actors', 'story', 'songs'].includes(part.id) || location.hash === '#' + part.id);
+  set(['details', 'actors', 'story', 'songs', 'awards', 'music', 'bio'].includes(part.id) || location.hash === '#' + part.id);
   b.onclick = () => set(part.classList.contains('shut'));
   return { part, b, set };
 });
@@ -42,37 +42,58 @@ phone.addEventListener('change', sync); sync();
 // a menu tap opens its section before the page jumps there
 jump?.addEventListener('click', e => folds.find(f => '#' + f.part.id === e.target.closest('a')?.hash)?.set(true));
 
-// full cast
-document.querySelector('.all')?.addEventListener('click', e => {
-  const b = e.currentTarget, open = b.previousElementSibling.classList.toggle('open');
-  b.setAttribute('aria-expanded', open);
-  b.textContent = open ? 'Show less' : 'Show full cast';
+// show the rest of a long list
+document.querySelectorAll('.all').forEach(b => {
+  const label = b.textContent;
+  b.onclick = () => {
+    const open = b.previousElementSibling.classList.toggle('open');
+    b.setAttribute('aria-expanded', open);
+    b.textContent = open ? 'Show less' : label;
+  };
 });
 
-// menu arrows and position bar; phones hide native scroll bars, so draw one
-if (jump) {
-  const nav = jump.parentElement, track = document.createElement('span'), thumb = document.createElement('i');
-  track.className = 'track'; track.setAttribute('aria-hidden', 'true'); track.append(thumb); nav.append(track);
-  const [prev, next] = [['prev', 'Earlier sections', -1], ['next', 'More sections', 1]].map(([cls, label, way]) => {
+// arrows and a position bar for anything that scrolls sideways; phones hide native scroll bars, so draw one
+function slider(list, what) {
+  const box = list.parentElement;
+  box.classList.add('slider');
+  const track = document.createElement('span'), thumb = document.createElement('i');
+  track.className = 'track'; track.setAttribute('aria-hidden', 'true'); track.append(thumb); box.append(track);
+  const [prev, next] = [['prev', `Earlier ${what}`, -1], ['next', `More ${what}`, 1]].map(([cls, label, way]) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label);
-    b.onclick = () => jump.scrollBy({ left: way * jump.clientWidth * 0.7, behavior: 'smooth' });
-    nav.append(b);
+    b.onclick = () => list.scrollBy({ left: way * list.clientWidth * 0.7, behavior: 'smooth' });
+    box.append(b);
     return b;
   });
   const update = () => {
-    const max = jump.scrollWidth - jump.clientWidth;
-    prev.hidden = jump.scrollLeft < 4; next.hidden = jump.scrollLeft > max - 4;
-    thumb.style.width = jump.clientWidth / jump.scrollWidth * 100 + '%';
-    thumb.style.marginLeft = jump.scrollLeft / jump.scrollWidth * 100 + '%';
+    const max = list.scrollWidth - list.clientWidth;
+    track.hidden = max < 4; prev.hidden = list.scrollLeft < 4; next.hidden = list.scrollLeft > max - 4;
+    thumb.style.width = list.clientWidth / list.scrollWidth * 100 + '%';
+    thumb.style.marginLeft = list.scrollLeft / list.scrollWidth * 100 + '%';
   };
-  jump.addEventListener('scroll', update, { passive: true }); addEventListener('resize', update);
+  list.addEventListener('scroll', update, { passive: true }); new ResizeObserver(update).observe(list);
   // drag or tap the bar to move the menu
   const seek = e => {
     const r = track.getBoundingClientRect();
-    jump.scrollLeft = (e.clientX - r.left) / r.width * jump.scrollWidth - jump.clientWidth / 2;
+    list.scrollLeft = (e.clientX - r.left) / r.width * list.scrollWidth - list.clientWidth / 2;
   };
   track.onpointerdown = e => { track.setPointerCapture(e.pointerId); seek(e); };
   track.onpointermove = e => { if (track.hasPointerCapture(e.pointerId)) seek(e); };
   document.fonts.ready.then(update); update();
+}
+if (jump) slider(jump, 'sections');
+document.querySelectorAll('.awards').forEach(list => slider(list, 'awards'));
+
+// sort the films by year; the same number stays visible before "Show all"
+const sort = document.getElementById('sortYear');
+if (sort) {
+  const list = sort.closest('label').nextElementSibling;
+  const shown = list.querySelectorAll('.work:not(.more)').length;
+  const films = [...list.children];
+  const year = f => +f.querySelector('.yr').textContent;
+  sort.onchange = () => {
+    const way = sort.value === 'old' ? 1 : -1;
+    films.sort((a, b) => way * (year(a) - year(b))).forEach((f, i) => { f.classList.toggle('more', i >= shown); list.append(f); });
+  };
+  sort.onchange(); // the browser may restore the last choice on reload
 }
