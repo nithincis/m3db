@@ -337,3 +337,22 @@ aside .day h2{background:none;padding:0;margin-bottom:6px}
 .sort select{font:inherit;color:var(--ink);min-height:44px;padding:0 12px;border:0;border-radius:999px;background:var(--tone);cursor:pointer}
 .work b small{display:block;font-size:.875rem;font-weight:400;color:var(--soft)}
 .work li small span{color:var(--music-d)}
+
+/* today's most searched songs by this person */
+.popular{margin-top:32px}
+.popular>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:8px;margin-top:14px}
+.popular .row{background:#fff}
+
+/* career statistics: collaborators, busiest year, top ragas */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.tiles li{background:var(--tone);border-radius:14px;padding:14px 16px}
+.tiles small{display:block;font-size:.875rem;color:var(--soft)}
+.tiles b{display:block;font-size:1.25rem;line-height:1.45;color:var(--music-d)}
+.tiles em{font-style:normal}
+#stats h3{margin:24px 0 10px}
+.ragas{display:grid;gap:8px}
+.ragas li{display:grid;grid-template-columns:9em 1fr 2.5em;align-items:center;gap:12px}
+.ragas i{height:14px;border-radius:999px;background:var(--raga-d)}
+.ragas em{font-style:normal;text-align:right}
+.tiles,.ragas{list-style:none;margin:0;padding:0}
+.tiles small span{display:block}

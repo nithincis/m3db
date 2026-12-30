@@ -33,7 +33,7 @@ const folds = [...document.querySelectorAll('.part')].map(part => {
   const h = part.querySelector('h2'), b = document.createElement('button');
   b.type = 'button'; b.append(...h.childNodes); h.append(b);
   const set = open => { part.classList.toggle('shut', !open); b.setAttribute('aria-expanded', open); };
-  set(['details', 'actors', 'story', 'songs', 'awards', 'music', 'bio'].includes(part.id) || location.hash === '#' + part.id);
+  set(['details', 'actors', 'story', 'songs', 'awards', 'music', 'bio', 'stats'].includes(part.id) || location.hash === '#' + part.id);
   b.onclick = () => set(part.classList.contains('shut'));
   return { part, b, set };
 });
