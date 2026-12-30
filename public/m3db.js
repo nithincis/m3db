@@ -97,3 +97,11 @@ if (sort) {
   };
   sort.onchange(); // the browser may restore the last choice on reload
 }
+
+// lyrics page on phones: the film's other songs follow "Behind this song"; on desktop they stay under the video
+const otherSongs = document.getElementById('otherSongs');
+if (otherSongs) {
+  const phone = matchMedia('(max-width:899px)'), home = otherSongs.parentElement;
+  const place = () => phone.matches ? document.getElementById('behind').after(otherSongs) : home.append(otherSongs);
+  phone.addEventListener('change', place); place();
+}
