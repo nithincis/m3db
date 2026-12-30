@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ഗോപികാവസന്തം തേടി | M3DB lyrics page mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff; --ink:#221d12; --soft:#655d4c; --gold:#976f0e; --tone:#f6f4ef;
+  --music:#ded7f9; --music-d:#4c3a96; --film:#d3e9fd; --film-d:#24527c;
+  --raga:#cdf0e4; --raga-d:#1f6b50; --people:#fce0dc; --people-d:#9b3325;
+  --lyric:#fef0d4; --lyric-d:#6f5108; --archive:#f6d3e3; --archive-d:#8f2259;
+  --size:1.25rem;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font:16px/1.55 Verdana,Manjari,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:96px}
+[lang=ml],.ml{font-family:Manjari,Verdana,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;background:var(--tone);border-radius:999px;min-height:44px;padding:0 18px}
+button:hover,a.row:hover{filter:brightness(.95)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{display:flex;gap:12px;align-items:center;padding-top:12px;padding-bottom:12px}
+header img{width:72px;height:auto}
+header form{flex:1;max-width:520px;margin-left:auto}
+header input{width:100%;height:44px;border:2px solid transparent;border-radius:999px;background:var(--tone);padding:0 18px;font-size:.875rem}
+.title{background:var(--lyric);padding:24px 0}
+h1{font-size:clamp(1.9rem,7vw,3.4rem);line-height:1.25}
+.title p{font-size:1.05rem}
+.title p a{text-decoration:underline;text-underline-offset:4px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tools button{background:#fff}
+.tools [aria-pressed=true]{background:var(--lyric-d);color:#fff}
+main{display:grid;gap:40px;padding-top:24px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 400px;align-items:start;gap:64px}}
+.video{aspect-ratio:16/9;width:100%;border:0;border-radius:12px;margin-bottom:24px}
+#lyrics p{margin-bottom:1.6em}
+#lyrics span{display:block;font-size:var(--size);line-height:1.9;cursor:pointer;border-radius:6px;padding:0 6px;margin:0 -6px}
+#lyrics span.on{background:var(--lyric)}
+.hint{color:var(--soft);font-size:.875rem;margin-bottom:12px}
+.ad{background:var(--tone);color:var(--soft);text-align:center;font-size:.875rem;padding:36px 12px;margin:32px 0;border-radius:12px}
+h2{font-size:1.3rem;font-weight:400;line-height:1.35;margin-bottom:12px}
+h2.ml{font-weight:700;font-size:1.35rem}
+.face{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;flex:none;background:var(--tone)}
+.makers{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px}
+.makers a{display:flex;align-items:center;gap:10px;line-height:1.35}
+.makers small{display:block;font-size:.875rem;color:var(--soft)}
+.makers .ml{font-size:1.15rem;font-weight:700}
+#paste{margin-bottom:12px;font-size:.875rem;color:var(--soft)}
+#paste summary{cursor:pointer;min-height:32px}
+#paste textarea{display:block;width:100%;margin:8px 0;padding:12px;border:2px solid var(--tone);border-radius:12px;font:1rem/1.6 Manjari,sans-serif;color:var(--ink)}
+aside section{margin-bottom:40px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;margin-bottom:8px;min-height:64px;background:var(--c);color:var(--d)}
+.row b{display:block;font-size:1.15rem;line-height:1.5}
+.row small{font-size:.875rem;display:block}
+.row i{margin-left:auto;font-style:normal;font-size:1.25rem}
+.film{--c:var(--film);--d:var(--film-d)} .raga{--c:var(--raga);--d:var(--raga-d)}
+.people{--c:var(--people);--d:var(--people-d)} .music{--c:var(--music);--d:var(--music-d)}
+.archive{--c:var(--archive);--d:var(--archive-d)} .lyric{--c:var(--lyric);--d:var(--lyric-d)}
+.film img{width:56px;height:84px;object-fit:cover;border-radius:6px}
+.more{display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#221d12;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:2}
+.bar a{flex:1;max-width:640px;min-width:0;line-height:1.4}
+.bar a b{display:block;font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.bar button{background:var(--gold);color:#fff;white-space:nowrap}
+.bar .plain{background:#453d2b}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a href="https://m3db.com/"><img src="https://m3db.com/m3db_logo.jpg" alt="M3DB home"></a>
+  <form action="https://m3db.com/search/node"><input name="keys" aria-label="Search songs, films, artists" placeholder="Search songs, films, artists"></form>
+</header>
+
+<div class="title">
+  <div class="wrap">
+    <h1 class="ml">ഗോപികാവസന്തം തേടി</h1>
+    <p class="ml"><a href="https://m3db.com/film/his-highness-abdullah">ഹിസ് ഹൈനസ്സ് അബ്ദുള്ള</a> (1990)</p>
+    <div class="makers">
+      <a href="https://m3db.com/raveendran"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/Raveendran_0.jpg?itok=TUQUb00g" alt=""><span><small>Music</small><span class="ml">രവീന്ദ്രൻ</span></span></a>
+      <a href="https://m3db.com/kaithapram-damodaran-namboothiri"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/m3db-kaithapram-damodaran-namboothiri.jpg?itok=5vlr931c" alt=""><span><small>Lyrics</small><span class="ml">കൈതപ്രം</span></span></a>
+    </div>
+    <div class="tools">
+      <button id="saveBtn" aria-pressed="false">Save</button>
+      <button id="smaller" aria-label="Smaller text">A−</button>
+      <button id="bigger" aria-label="Larger text">A+</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <article>
+    <details id="paste"><summary>Mockup only: paste the real lyrics</summary>
+      <textarea rows="8" aria-label="Song lyrics, one line per row, blank line between stanzas"></textarea>
+      <button>Show these lyrics</button>
+    </details>
+    <p class="hint">Tap any line to share it as a picture.</p>
+    <!-- Placeholder text, not the song. The live template prints the lyrics here: one <p> per stanza, one <span> per line. -->
+    <div id="lyrics" lang="ml">
+      <p><span>പാട്ടിന്റെ ഒന്നാം വരി ഇവിടെ വരും</span><span>രണ്ടാം വരിയും ഇവിടെത്തന്നെ</span><span>മൂന്നാം വരി വായിക്കാൻ എളുപ്പം</span></p>
+      <p><span>അടുത്ത ചരണം ഇവിടെ തുടങ്ങും</span><span>വലിയ അക്ഷരത്തിൽ തെളിഞ്ഞു കാണാം</span><span>ഓരോ വരിയും വേറെ വേറെ</span><span>തൊട്ടാൽ പങ്കിടാൻ കഴിയും</span></p>
+      <p><span>പാടുമ്പോൾ താനേ നീങ്ങും താൾ</span><span>സ്ക്രീൻ അണയാതെ കാത്തിരിക്കും</span><span>വേഗം നിങ്ങൾക്ക് തീരുമാനിക്കാം</span><span>ഇരുണ്ട നിറത്തിൽ കണ്ണിനു സുഖം</span></p>
+      <p><span>അവസാന ചരണം ഇതാ ഇവിടെ</span><span>പിന്നെ അടുത്ത പാട്ടിലേക്ക്</span></p>
+    </div>
+    <iframe class="video" src="https://www.youtube.com/embed/VVc3qiSW0gc" title="Song video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <div class="ad">Ad space</div>
+    <section id="next">
+      <h2 class="ml">ഈ ചിത്രത്തിലെ മറ്റ് ഗാനങ്ങൾ</h2>
+      <a class="row lyric" href="https://m3db.com/lyric/pramadavanam-veendum"><span class="ml"><b>പ്രമദവനം വീണ്ടും</b><small>കെ ജെ യേശുദാസ്</small></span><i>›</i></a>
+      <a class="row lyric" href="https://m3db.com/lyric/devasabhathalam"><span class="ml"><b>ദേവസഭാതലം</b><small>കെ ജെ യേശുദാസ്, രവീന്ദ്രൻ, ശരത്ത്</small></span><i>›</i></a>
+      <a class="row lyric" href="https://m3db.com/lyric/10479"><span class="ml"><b>നാദരൂപിണീ</b><small>എം ജി ശ്രീകുമാർ</small></span><i>›</i></a>
+      <a class="row lyric" href="https://m3db.com/lyric/15802"><span class="ml"><b>തൂ ബഡി മാഷാ അള്ളാ</b><small>കെ ജെ യേശുദാസ്</small></span><i>›</i></a>
+    </section>
+  </article>
+
+  <aside>
+    <section>
+      <h2>Behind this song</h2>
+      <a class="row film" href="https://m3db.com/film/his-highness-abdullah"><img src="https://m3db.com/sites/default/files/styles/poster_node/public/posters/His_Highness_Abdullah.jpg?itok=o5j8C5NG" alt=""><span><small>Film, 1990</small><b class="ml">ഹിസ് ഹൈനസ്സ് അബ്ദുള്ള</b></span><i>›</i></a>
+      <a class="row music" href="https://m3db.com/raveendran"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/Raveendran_0.jpg?itok=TUQUb00g" alt=""><span><small>Music</small><b class="ml">രവീന്ദ്രൻ</b></span><i>›</i></a>
+      <a class="row archive" href="https://m3db.com/kaithapram-damodaran-namboothiri"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/m3db-kaithapram-damodaran-namboothiri.jpg?itok=5vlr931c" alt=""><span><small>Lyrics</small><b class="ml">കൈതപ്രം</b></span><i>›</i></a>
+      <a class="row people" href="https://m3db.com/KJ-Yesudas"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/m3db-k-j-yesudas.jpg?itok=NWjeGF87" alt=""><span><small>Singer</small><b class="ml">കെ ജെ യേശുദാസ്</b></span><i>›</i></a>
+      <a class="row people" href="https://m3db.com/k-s-chithra"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/m3db-k-s-chithra.jpg?itok=UagO2Y-Y" alt=""><span><small>Singer</small><b class="ml">കെ എസ് ചിത്ര</b></span><i>›</i></a>
+    </section>
+    <section>
+      <h2>More in raga <span class="ml">ഷണ്മുഖപ്രിയ</span></h2>
+      <a class="row raga" href="https://m3db.com/lyric/13852"><span class="ml"><b>അന്നക്കിളി നീയെന്നിലെ</b><small>ജാസി ഗിഫ്റ്റ് · ഫോർ ദി പീപ്പിൾ</small></span><i>›</i></a>
+      <a class="row raga" href="https://m3db.com/lyric/12205"><span class="ml"><b>അരയാൽ മണ്ഡപം</b><small>കെ ജെ യേശുദാസ് · ജയിക്കാനായ് ജനിച്ചവൻ</small></span><i>›</i></a>
+      <a class="row raga" href="https://m3db.com/lyric/16139"><span class="ml"><b>ആനയ്ക്കെടുപ്പത് പൊന്നുണ്ടേ</b><small>കെ ജെ യേശുദാസ് · ധനം</small></span><i>›</i></a>
+      <a class="more" href="https://m3db.com/raga/3518">All songs in this raga</a>
+    </section>
+    <section id="book" hidden>
+      <h2>My songbook</h2>
+      <a class="row lyric" href="#"><span class="ml"><b>ഗോപികാവസന്തം തേടി</b><small>Saved on this device</small></span></a>
+    </section>
+    <div class="ad">Ad space</div>
+  </aside>
+</main>
+
+<div class="bar" id="nextBar">
+  <a href="https://m3db.com/lyric/pramadavanam-veendum"><small>Next from this film</small><b class="ml">പ്രമദവനം വീണ്ടും</b></a>
+  <button id="shareBtn" hidden>Share line</button>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } },
+                set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
+
+// text size
+let size = +store.get('size') || 1.25;
+const resize = d => { size = Math.min(2, Math.max(1, size + d)); document.documentElement.style.setProperty('--size', size + 'rem'); store.set('size', size) };
+resize(0); $('bigger').onclick = () => resize(.125); $('smaller').onclick = () => resize(-.125);
+
+// songbook
+const showSaved = on => { $('saveBtn').setAttribute('aria-pressed', on); $('saveBtn').textContent = on ? 'Saved' : 'Save'; $('book').hidden = !on };
+let saved = store.get('saved-6034') === '1'; showSaved(saved);
+$('saveBtn').onclick = () => { saved = !saved; store.set('saved-6034', saved ? '1' : '0'); showSaved(saved) };
+
+// share a line as a picture
+let line;
+const pick = span => {
+  const same = line === span;
+  line?.classList.remove('on');
+  line = same ? null : span; line?.classList.add('on');
+  $('shareBtn').hidden = !line;
+};
+const wire = () => document.querySelectorAll('#lyrics span').forEach(s => {
+  s.tabIndex = 0; s.setAttribute('role', 'button');
+  s.onclick = () => pick(s);
+  s.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(s) } };
+});
+
+// mockup only: the owner pastes the words; they stay in this browser
+const show = text => {
+  $('lyrics').replaceChildren(...text.trim().split(/\n\s*\n/).map(stanza => {
+    const p = document.createElement('p');
+    p.append(...stanza.split('\n').map(l => Object.assign(document.createElement('span'), { textContent: l.trim() })));
+    return p;
+  }));
+  line = null; $('shareBtn').hidden = true; wire();
+};
+$('paste').querySelector('button').onclick = () => {
+  const text = $('paste').querySelector('textarea').value;
+  if (!text.trim()) return;
+  store.set('lyrics-6034', text); show(text); $('paste').open = false;
+};
+const pasted = store.get('lyrics-6034');
+if (pasted) { $('paste').querySelector('textarea').value = pasted; show(pasted) } else wire();
+$('shareBtn').onclick = async () => {
+  await document.fonts.load('700 72px Manjari', line.textContent);
+  const c = Object.assign(document.createElement('canvas'), { width: 1080, height: 1080 }), x = c.getContext('2d');
+  x.fillStyle = '#fef0d4'; x.fillRect(0, 0, 1080, 1080);
+  x.fillStyle = '#976f0e'; x.fillRect(0, 880, 1080, 200);
+  x.textAlign = 'center'; x.font = '700 72px Manjari'; x.fillStyle = '#221d12';
+  const rows = line.textContent.split(' ').reduce((r, w) => {
+    const t = r.at(-1) ? r.at(-1) + ' ' + w : w;
+    x.measureText(t).width > 920 && r.at(-1) ? r.push(w) : r[r.length - 1] = t;
+    return r;
+  }, ['']);
+  rows.forEach((r, i) => x.fillText(r, 540, 440 - (rows.length - 1) * 55 + i * 110));
+  x.fillStyle = '#fff'; x.font = '700 44px Manjari';
+  x.fillText('ഗോപികാവസന്തം തേടി', 540, 970); x.font = '32px Verdana'; x.fillText('m3db.com', 540, 1030);
+  const blob = await new Promise(r => c.toBlob(r));
+  const file = new File([blob], 'm3db-line.png', { type: 'image/png' });
+  if (navigator.canShare?.({ files: [file] })) return navigator.share({ files: [file] }).catch(() => {});
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: file.name });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>
