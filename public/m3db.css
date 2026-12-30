@@ -356,3 +356,14 @@ aside .day h2{background:none;padding:0;margin-bottom:6px}
 .ragas em{font-style:normal;text-align:right}
 .tiles,.ragas{list-style:none;margin:0;padding:0}
 .tiles small span{display:block}
+
+/* one link colour: blue means clickable, and nothing else is blue */
+:root{--link:#1a4e8a}
+.song p a,.roles dd a,.roles dd a.year,.day dd a,.day h3 a,.tiles b a,.awards a,
+.makers a .ml,.row b,.reel b,.lead b,.leadfilms a.who h3,.table td a,.work li a,.work .go{color:var(--link)}
+/* links in running text and credit lines are underlined; lists, tables and cards rely on colour */
+.song p a,.roles dd a:not(.year),.day dd a,.day h3 a,.tiles b a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#1a4e8a66}
+.bar b{color:#a8cbff}
+/* colours that looked like links on text that is not one */
+.movie .song p,.tiles b,.day h3{color:var(--ink)}
+.row em{color:var(--soft)}
