@@ -7,158 +7,240 @@
 <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fff; --ink:#221d12; --soft:#655d4c; --gold:#976f0e; --tone:#f6f4ef;
+  --bg:#fff; --ink:#1f1a10; --soft:#6a6252; --gold:#976f0e; --tone:#f7f5f0; --tone2:#efebe2;
   --music:#ded7f9; --music-d:#4c3a96; --film:#d3e9fd; --film-d:#24527c;
   --raga:#cdf0e4; --raga-d:#1f6b50; --people:#fce0dc; --people-d:#9b3325;
   --lyric:#fef0d4; --lyric-d:#6f5108; --archive:#f6d3e3; --archive-d:#8f2259;
-  --size:1.25rem;
+  --size:1.25rem; --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{font:16px/1.55 Verdana,Manjari,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:96px}
+body{font:16px/1.55 Verdana,Manjari,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:104px;-webkit-font-smoothing:antialiased}
 [lang=ml],.ml{font-family:Manjari,Verdana,sans-serif}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
-button{border:0;cursor:pointer;background:var(--tone);border-radius:999px;min-height:44px;padding:0 18px}
-button:hover,a.row:hover{filter:brightness(.95)}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1120px;margin:auto;padding:0 20px}
-header{display:flex;gap:12px;align-items:center;padding-top:12px;padding-bottom:12px}
-header img{width:72px;height:auto}
-header form{flex:1;max-width:520px;margin-left:auto}
-header input{width:100%;height:44px;border:2px solid transparent;border-radius:999px;background:var(--tone);padding:0 18px;font-size:.875rem}
-.title{background:var(--lyric);padding:24px 0}
-h1{font-size:clamp(1.9rem,7vw,3.4rem);line-height:1.25}
-.title p{font-size:1.05rem}
-.title p a{text-decoration:underline;text-underline-offset:4px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.tools button{background:#fff}
-.tools [aria-pressed=true]{background:var(--lyric-d);color:#fff}
-main{display:grid;gap:40px;padding-top:24px}
-@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 400px;align-items:start;gap:64px}}
-.video{aspect-ratio:16/9;width:100%;border:0;border-radius:12px;margin-bottom:24px}
+.wrap{max-width:1120px;margin:auto;padding-inline:20px}
+body>header{display:flex;gap:16px;align-items:center;padding-block:14px}
+body>header img{width:72px;height:auto;display:block}
+body>header form{flex:1;max-width:440px;margin-left:auto;position:relative}
+body>header svg{position:absolute;left:16px;top:12px;color:var(--soft)}
+body>header input{width:100%;height:44px;border:2px solid transparent;border-radius:999px;background:var(--tone);padding:0 16px 0 46px;font-size:.875rem}
+.hero{background:var(--lyric);padding-block:24px}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:18px 40px}
+.song{display:flex;gap:18px;align-items:center;flex:1 1 420px;min-width:0}
+.poster{width:68px;height:100px;border-radius:12px;object-fit:cover;flex:none}
+h1{font-size:clamp(1.65rem,5.6vw,2.75rem);line-height:1.2}
+.song p{font-size:1.05rem;margin-top:4px;color:var(--lyric-d)}
+.makers{display:flex;flex-wrap:wrap;gap:10px}
+.makers a{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:5px 18px 5px 5px;line-height:1.3;transition:transform .15s}
+.makers a:hover{transform:translateY(-2px)}
+.makers small{display:block;font-size:.8125rem;color:var(--soft)}
+.makers .ml{font-size:1.05rem;font-weight:700}
+.face{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;flex:none;background:var(--tone2)}
+main{display:grid;gap:48px;padding-top:32px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 400px;align-items:start;gap:72px;padding-top:48px}}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--tone);cursor:pointer;font-size:.9375rem;transition:background .15s,transform .1s}
+.btn:hover{background:var(--tone2)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--gold);color:#fff}
+.btn.primary:hover{background:#80600f}
+.size{width:46px;padding:0;margin-left:auto}
 #lyrics p{margin-bottom:1.6em}
-#lyrics span{display:block;font-size:var(--size);line-height:1.9;cursor:pointer;border-radius:6px;padding:0 6px;margin:0 -6px}
+#lyrics span{display:block;font-size:var(--size);line-height:1.95;cursor:pointer;border-radius:8px;padding:0 10px;margin:0 -10px;transition:background .15s}
+#lyrics span:hover{background:var(--tone)}
 #lyrics span.on{background:var(--lyric)}
-.hint{color:var(--soft);font-size:.875rem;margin-bottom:12px}
-.ad{background:var(--tone);color:var(--soft);text-align:center;font-size:.875rem;padding:36px 12px;margin:32px 0;border-radius:12px}
-h2{font-size:1.3rem;font-weight:400;line-height:1.35;margin-bottom:12px}
-h2.ml{font-weight:700;font-size:1.35rem}
-.face{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;flex:none;background:var(--tone)}
-.makers{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px}
-.makers a{display:flex;align-items:center;gap:10px;line-height:1.35}
-.makers small{display:block;font-size:.875rem;color:var(--soft)}
-.makers .ml{font-size:1.15rem;font-weight:700}
-#paste{margin-bottom:12px;font-size:.875rem;color:var(--soft)}
-#paste summary{cursor:pointer;min-height:32px}
-#paste textarea{display:block;width:100%;margin:8px 0;padding:12px;border:2px solid var(--tone);border-radius:12px;font:1rem/1.6 Manjari,sans-serif;color:var(--ink)}
+.video{display:block;aspect-ratio:16/9;width:100%;border:0;border-radius:var(--r);background:var(--ink);margin-top:8px}
+.ad{background:var(--tone);color:var(--soft);text-align:center;font-size:.875rem;padding:36px 12px;margin-block:40px;border-radius:var(--r)}
+h2{font-size:1.2rem;font-weight:400;line-height:1.4;margin-bottom:14px}
+h2.ml{font-weight:700;font-size:1.3rem}
 aside section{margin-bottom:40px}
-.row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;margin-bottom:8px;min-height:64px;background:var(--c);color:var(--d)}
-.row b{display:block;font-size:1.15rem;line-height:1.5}
-.row small{font-size:.875rem;display:block}
-.row i{margin-left:auto;font-style:normal;font-size:1.25rem}
+.panel{background:var(--tone);border-radius:var(--r);padding:8px}
+.row{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:14px;min-height:68px;transition:background .15s}
+.row:hover{background:var(--tone)}
+.panel .row:hover{background:#fff}
+.row>span:not(.badge){flex:1;min-width:0;line-height:1.45}
+.row b{display:block;font-size:1.125rem}
+.row small{display:block;font-size:.8125rem;color:var(--soft)}
+.row em{font-style:normal;color:var(--d)}
+.row>svg{color:var(--soft)}
+.badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:var(--d);flex:none}
 .film{--c:var(--film);--d:var(--film-d)} .raga{--c:var(--raga);--d:var(--raga-d)}
 .people{--c:var(--people);--d:var(--people-d)} .music{--c:var(--music);--d:var(--music-d)}
 .archive{--c:var(--archive);--d:var(--archive-d)} .lyric{--c:var(--lyric);--d:var(--lyric-d)}
-.film img{width:56px;height:84px;object-fit:cover;border-radius:6px}
-.more{display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#221d12;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:2}
-.bar a{flex:1;max-width:640px;min-width:0;line-height:1.4}
-.bar a b{display:block;font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-.bar button{background:var(--gold);color:#fff;white-space:nowrap}
-.bar .plain{background:#453d2b}
+.row .face{outline:3px solid var(--c)}
+.thumb{width:44px;height:64px;border-radius:8px;object-fit:cover;flex:none}
+.more{display:inline-flex;margin-top:10px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;max-width:640px;margin:auto;background:#1f1a10;color:#fff;border-radius:999px;padding:10px 10px 10px 26px;display:flex;gap:12px;align-items:center;min-height:68px;z-index:2}
+.bar a{flex:1;min-width:0;line-height:1.35}
+.bar small{color:#cfc5ac;font-size:.8125rem}
+.bar b{display:block;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .go{flex:none;width:48px;height:48px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+dialog{margin:auto;width:min(380px,calc(100% - 32px));border:0;border-radius:24px;padding:28px;color:var(--ink);box-shadow:0 24px 60px #0004}
+dialog::backdrop{background:#1f1a1099}
+dialog h2{font-size:1.25rem}
+dialog p{color:var(--soft);font-size:.9375rem;margin-bottom:20px}
+dialog .btn{display:flex;width:100%;margin-top:10px}
+main>*{min-width:0}
+.day{background:#ebe7fc;border-radius:var(--r);padding:22px}
+.day h2{font-size:1.35rem;color:var(--music-d);margin-bottom:2px}
+.day .why{font-size:.95rem}
+.day h3{font-size:1.35rem;line-height:1.45;color:#155e68;margin:14px 0 6px}
+.day dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline}
+.day dt{font-size:.875rem;color:var(--soft)}
+.day dd{font-size:1.05rem}
+.day dd a{color:#155e68}
+.day .btn{margin-top:18px;background:#fff;color:var(--music-d)}
+.films{grid-column:1/-1;background:var(--tone);border-radius:24px;padding:20px 0 20px 20px}
+.films header{display:flex;align-items:center;justify-content:space-between;padding:0 20px 14px 0}
+.films h2{margin:0}
+.dots{display:flex;gap:7px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#e5d5ac}
+.dots i.on{background:var(--gold)}
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:3px}
+.reel a{min-width:0;flex:0 0 calc((100% - 24px)/2.5);scroll-snap-align:start;background:#fff;border-radius:16px;padding:5px 5px 10px;transition:transform .15s}
+.reel a:hover{transform:translateY(-3px)}
+.reel img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px;background:var(--tone2)}
+.reel b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.05rem;line-height:1.35;color:#155e68;margin:8px 4px 4px;overflow-wrap:anywhere}
+.reel small{display:block;font-size:.875rem;color:var(--soft);margin:0 4px}
+@media(min-width:700px){.reel a{flex-basis:calc((100% - 48px)/4.5)}}
+@media(min-width:900px){.reel a{flex-basis:calc((100% - 60px)/5.5)}}
+@media(min-width:900px){.bar{left:auto;right:24px;bottom:24px;width:360px;margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="wrap">
   <a href="https://m3db.com/"><img src="https://m3db.com/m3db_logo.jpg" alt="M3DB home"></a>
-  <form action="https://m3db.com/search/node"><input name="keys" aria-label="Search songs, films, artists" placeholder="Search songs, films, artists"></form>
+  <form action="https://m3db.com/search/node"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input name="keys" aria-label="Search songs, films, artists" placeholder="Search M3DB"></form>
 </header>
 
-<div class="title">
+<div class="hero">
   <div class="wrap">
-    <h1 class="ml">ഗോപികാവസന്തം തേടി</h1>
-    <p class="ml"><a href="https://m3db.com/film/his-highness-abdullah">ഹിസ് ഹൈനസ്സ് അബ്ദുള്ള</a> (1990)</p>
+    <div class="song">
+      <a href="https://m3db.com/film/his-highness-abdullah"><img class="poster" src="https://m3db.com/sites/default/files/styles/poster_node/public/posters/His_Highness_Abdullah.jpg?itok=o5j8C5NG" alt="ഹിസ് ഹൈനസ്സ് അബ്ദുള്ള poster"></a>
+      <div>
+        <h1 class="ml">ഗോപികാവസന്തം തേടി</h1>
+        <p class="ml"><a href="https://m3db.com/film/his-highness-abdullah">ഹിസ് ഹൈനസ്സ് അബ്ദുള്ള</a> · 1990</p>
+      </div>
+    </div>
     <div class="makers">
       <a href="https://m3db.com/raveendran"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/Raveendran_0.jpg?itok=TUQUb00g" alt=""><span><small>Music</small><span class="ml">രവീന്ദ്രൻ</span></span></a>
       <a href="https://m3db.com/kaithapram-damodaran-namboothiri"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/m3db-kaithapram-damodaran-namboothiri.jpg?itok=5vlr931c" alt=""><span><small>Lyrics</small><span class="ml">കൈതപ്രം</span></span></a>
-    </div>
-    <div class="tools">
-      <button id="saveBtn" aria-pressed="false">Save</button>
-      <button id="smaller" aria-label="Smaller text">A−</button>
-      <button id="bigger" aria-label="Larger text">A+</button>
     </div>
   </div>
 </div>
 
 <main class="wrap">
   <article>
-    <details id="paste"><summary>Mockup only: paste the real lyrics</summary>
-      <textarea rows="8" aria-label="Song lyrics, one line per row, blank line between stanzas"></textarea>
-      <button>Show these lyrics</button>
-    </details>
-    <p class="hint">Tap any line to share it as a picture.</p>
-    <!-- Placeholder text, not the song. The live template prints the lyrics here: one <p> per stanza, one <span> per line. -->
+    <div class="tools">
+      <button class="btn" id="favBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.2A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.8C20 15.4 12 20 12 20z"/></svg>Add to favourites</button>
+      <button class="btn size" id="sizeBtn" aria-label="Change text size">Aa</button>
+    </div>
+    <!-- The words come from lyrics-6034.txt beside this page (blank line between stanzas). These placeholder lines show until that file exists. -->
     <div id="lyrics" lang="ml">
       <p><span>പാട്ടിന്റെ ഒന്നാം വരി ഇവിടെ വരും</span><span>രണ്ടാം വരിയും ഇവിടെത്തന്നെ</span><span>മൂന്നാം വരി വായിക്കാൻ എളുപ്പം</span></p>
       <p><span>അടുത്ത ചരണം ഇവിടെ തുടങ്ങും</span><span>വലിയ അക്ഷരത്തിൽ തെളിഞ്ഞു കാണാം</span><span>ഓരോ വരിയും വേറെ വേറെ</span><span>തൊട്ടാൽ പങ്കിടാൻ കഴിയും</span></p>
       <p><span>പാടുമ്പോൾ താനേ നീങ്ങും താൾ</span><span>സ്ക്രീൻ അണയാതെ കാത്തിരിക്കും</span><span>വേഗം നിങ്ങൾക്ക് തീരുമാനിക്കാം</span><span>ഇരുണ്ട നിറത്തിൽ കണ്ണിനു സുഖം</span></p>
       <p><span>അവസാന ചരണം ഇതാ ഇവിടെ</span><span>പിന്നെ അടുത്ത പാട്ടിലേക്ക്</span></p>
     </div>
-    <iframe class="video" src="https://www.youtube.com/embed/VVc3qiSW0gc" title="Song video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <h2>From M3DB on YouTube</h2>
+    <iframe class="video" src="https://www.youtube.com/embed/VVc3qiSW0gc" title="M3DB BGM Fiesta, a tribute to Johnson" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
     <div class="ad">Ad space</div>
-    <section id="next">
+    <section>
       <h2 class="ml">ഈ ചിത്രത്തിലെ മറ്റ് ഗാനങ്ങൾ</h2>
-      <a class="row lyric" href="https://m3db.com/lyric/pramadavanam-veendum"><span class="ml"><b>പ്രമദവനം വീണ്ടും</b><small>കെ ജെ യേശുദാസ്</small></span><i>›</i></a>
-      <a class="row lyric" href="https://m3db.com/lyric/devasabhathalam"><span class="ml"><b>ദേവസഭാതലം</b><small>കെ ജെ യേശുദാസ്, രവീന്ദ്രൻ, ശരത്ത്</small></span><i>›</i></a>
-      <a class="row lyric" href="https://m3db.com/lyric/10479"><span class="ml"><b>നാദരൂപിണീ</b><small>എം ജി ശ്രീകുമാർ</small></span><i>›</i></a>
-      <a class="row lyric" href="https://m3db.com/lyric/15802"><span class="ml"><b>തൂ ബഡി മാഷാ അള്ളാ</b><small>കെ ജെ യേശുദാസ്</small></span><i>›</i></a>
+      <a class="row lyric" href="https://m3db.com/lyric/pramadavanam-veendum"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="ml"><b>പ്രമദവനം വീണ്ടും</b><small>കെ ജെ യേശുദാസ്</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="row lyric" href="https://m3db.com/lyric/devasabhathalam"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="ml"><b>ദേവസഭാതലം</b><small>കെ ജെ യേശുദാസ്, രവീന്ദ്രൻ, ശരത്ത്</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="row lyric" href="https://m3db.com/lyric/10479"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="ml"><b>നാദരൂപിണീ</b><small>എം ജി ശ്രീകുമാർ</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="row lyric" href="https://m3db.com/lyric/15802"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="ml"><b>തൂ ബഡി മാഷാ അള്ളാ</b><small>കെ ജെ യേശുദാസ്</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     </section>
   </article>
 
   <aside>
     <section>
       <h2>Behind this song</h2>
-      <a class="row film" href="https://m3db.com/film/his-highness-abdullah"><img src="https://m3db.com/sites/default/files/styles/poster_node/public/posters/His_Highness_Abdullah.jpg?itok=o5j8C5NG" alt=""><span><small>Film, 1990</small><b class="ml">ഹിസ് ഹൈനസ്സ് അബ്ദുള്ള</b></span><i>›</i></a>
-      <a class="row music" href="https://m3db.com/raveendran"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/Raveendran_0.jpg?itok=TUQUb00g" alt=""><span><small>Music</small><b class="ml">രവീന്ദ്രൻ</b></span><i>›</i></a>
-      <a class="row archive" href="https://m3db.com/kaithapram-damodaran-namboothiri"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/m3db-kaithapram-damodaran-namboothiri.jpg?itok=5vlr931c" alt=""><span><small>Lyrics</small><b class="ml">കൈതപ്രം</b></span><i>›</i></a>
-      <a class="row people" href="https://m3db.com/KJ-Yesudas"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/m3db-k-j-yesudas.jpg?itok=NWjeGF87" alt=""><span><small>Singer</small><b class="ml">കെ ജെ യേശുദാസ്</b></span><i>›</i></a>
-      <a class="row people" href="https://m3db.com/k-s-chithra"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/m3db-k-s-chithra.jpg?itok=UagO2Y-Y" alt=""><span><small>Singer</small><b class="ml">കെ എസ് ചിത്ര</b></span><i>›</i></a>
+      <div class="panel">
+        <a class="row film" href="https://m3db.com/film/his-highness-abdullah"><img class="thumb" src="https://m3db.com/sites/default/files/styles/poster_node/public/posters/His_Highness_Abdullah.jpg?itok=o5j8C5NG" alt=""><span><small><em>Film, 1990</em></small><b class="ml">ഹിസ് ഹൈനസ്സ് അബ്ദുള്ള</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a class="row people" href="https://m3db.com/KJ-Yesudas"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/m3db-k-j-yesudas.jpg?itok=NWjeGF87" alt=""><span><small><em>Singer</em></small><b class="ml">കെ ജെ യേശുദാസ്</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a class="row people" href="https://m3db.com/k-s-chithra"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/m3db-k-s-chithra.jpg?itok=UagO2Y-Y" alt=""><span><small><em>Singer</em></small><b class="ml">കെ എസ് ചിത്ര</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a class="row music" href="https://m3db.com/raveendran"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/Raveendran_0.jpg?itok=TUQUb00g" alt=""><span><small><em>Music</em></small><b class="ml">രവീന്ദ്രൻ</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a class="row archive" href="https://m3db.com/kaithapram-damodaran-namboothiri"><img class="face" src="https://m3db.com/sites/default/files/styles/artist_profile_pic_zoom/public/artists-profile-photos/m3db-kaithapram-damodaran-namboothiri.jpg?itok=5vlr931c" alt=""><span><small><em>Lyrics</em></small><b class="ml">കൈതപ്രം</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+    <!-- Static sample. The live card is filled with the day's most searched lyric. -->
+    <section class="day" lang="ml">
+      <h2 lang="en">Song of the day</h2>
+      <p class="why ml">ഇന്ന് ഏറ്റവുമധികം സേർച്ച് ചെയ്യപ്പെട്ട ലിറിക്സ്</p>
+      <h3 class="ml">അമ്പലപ്പുഴെ ഉണ്ണിക്കണ്ണനോടു നീ</h3>
+      <dl lang="en">
+        <dt>Film</dt><dd class="ml"><a href="https://m3db.com/film/adwaitham">അദ്വൈതം</a></dd>
+        <dt>Lyricist</dt><dd class="ml">കൈതപ്രം</dd>
+        <dt>Music</dt><dd class="ml">എം ജി രാധാകൃഷ്ണൻ</dd>
+        <dt>Singers</dt><dd class="ml">എം ജി ശ്രീകുമാർ, കെ എസ് ചിത്ര</dd>
+      </dl>
+      <a class="btn" lang="en" href="https://m3db.com/lyric/9893">View lyrics <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     </section>
     <section>
       <h2>More in raga <span class="ml">ഷണ്മുഖപ്രിയ</span></h2>
-      <a class="row raga" href="https://m3db.com/lyric/13852"><span class="ml"><b>അന്നക്കിളി നീയെന്നിലെ</b><small>ജാസി ഗിഫ്റ്റ് · ഫോർ ദി പീപ്പിൾ</small></span><i>›</i></a>
-      <a class="row raga" href="https://m3db.com/lyric/12205"><span class="ml"><b>അരയാൽ മണ്ഡപം</b><small>കെ ജെ യേശുദാസ് · ജയിക്കാനായ് ജനിച്ചവൻ</small></span><i>›</i></a>
-      <a class="row raga" href="https://m3db.com/lyric/16139"><span class="ml"><b>ആനയ്ക്കെടുപ്പത് പൊന്നുണ്ടേ</b><small>കെ ജെ യേശുദാസ് · ധനം</small></span><i>›</i></a>
-      <a class="more" href="https://m3db.com/raga/3518">All songs in this raga</a>
-    </section>
-    <section id="book" hidden>
-      <h2>My songbook</h2>
-      <a class="row lyric" href="#"><span class="ml"><b>ഗോപികാവസന്തം തേടി</b><small>Saved on this device</small></span></a>
+      <a class="row raga" href="https://m3db.com/lyric/13852"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="ml"><b>അന്നക്കിളി നീയെന്നിലെ</b><small>ജാസി ഗിഫ്റ്റ് · ഫോർ ദി പീപ്പിൾ</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="row raga" href="https://m3db.com/lyric/12205"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="ml"><b>അരയാൽ മണ്ഡപം</b><small>കെ ജെ യേശുദാസ് · ജയിക്കാനായ് ജനിച്ചവൻ</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="row raga" href="https://m3db.com/lyric/16139"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="ml"><b>ആനയ്ക്കെടുപ്പത് പൊന്നുണ്ടേ</b><small>കെ ജെ യേശുദാസ് · ധനം</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="btn more" href="https://m3db.com/raga/3518">All songs in this raga</a>
     </section>
     <div class="ad">Ad space</div>
   </aside>
+
+  <section class="films" aria-labelledby="filmsTitle">
+    <header><h2 class="ml" id="filmsTitle">പുതിയ സിനിമകൾ</h2><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></header>
+    <div class="reel ml" lang="ml">
+      <a href="https://m3db.com/film/athimanoharam"><img src="https://m3db.com/sites/default/files/styles/poster_node/public/posters/images%20%2825%29.jpeg?itok=RQf2-1bf" alt="" loading="lazy"><b>അതിമനോഹരം</b><small>24 ഡിസംബർ 2026</small></a>
+      <a href="https://m3db.com/film/kuruppinte-kuzhimadam"><img src="https://m3db.com/sites/default/files/styles/poster_node/public/posters/IMG-20261217-WA0000.jpg?itok=AvECnZQ0" alt="" loading="lazy"><b>കുറുപ്പിന്റെ കുഴിമാടം</b><small>18 ഡിസംബർ 2026</small></a>
+      <a href="https://m3db.com/film/jathakan"><img src="https://m3db.com/sites/default/files/styles/poster_node/public/posters/IMG-20261216-WA0003.jpg?itok=HB_0jA1v" alt="" loading="lazy"><b>ജാതകൻ</b><small>18 ഡിസംബർ 2026</small></a>
+      <a href="https://m3db.com/film/geng-gila-gila"><img src="https://m3db.com/sites/default/files/styles/poster_node/public/posters/IMG-20261212-WA0001.jpg?itok=8QZkRLfx" alt="" loading="lazy"><b>ഗെങ് ഗിലാ ഗിലാ</b><small>11 ഡിസംബർ 2026</small></a>
+      <a href="https://m3db.com/film/magic-moment"><img src="https://m3db.com/sites/default/files/styles/poster_node/public/posters/IMG-20261210-WA0014.jpg?itok=Ok6nlkP0" alt="" loading="lazy"><b>മാജിക്‌ മൊമെന്റ്</b><small>11 ഡിസംബർ 2026</small></a>
+      <a href="https://m3db.com/film/pathira-kurukkan"><img src="https://m3db.com/sites/default/files/styles/poster_node/public/posters/IMG-20261210-WA0012.jpg?itok=7e4AFCGN" alt="" loading="lazy"><b>പാതിരാ കുറുക്കൻ</b><small>11 ഡിസംബർ 2026</small></a>
+      <a href="https://m3db.com/film/band-brothers"><img src="https://m3db.com/sites/default/files/styles/poster_node/public/posters/IMG-20261210-WA0015.jpg?itok=d9t9392B" alt="" loading="lazy"><b>ബാൻഡ് ഓഫ് ബ്രദേഴ്സ്</b><small>11 ഡിസംബർ 2026</small></a>
+      <a href="https://m3db.com/film/thevar"><img src="https://m3db.com/sites/default/files/styles/poster_node/public/posters/IMG-20261210-WA0011.jpg?itok=iygLNJzV" alt="" loading="lazy"><b>തേവർ</b><small>11 ഡിസംബർ 2026</small></a>
+    </div>
+  </section>
 </main>
 
-<div class="bar" id="nextBar">
+<div class="bar">
   <a href="https://m3db.com/lyric/pramadavanam-veendum"><small>Next from this film</small><b class="ml">പ്രമദവനം വീണ്ടും</b></a>
-  <button id="shareBtn" hidden>Share line</button>
+  <button class="btn primary" id="shareBtn" hidden>Share line</button>
+  <a class="go" style="flex:none" href="https://m3db.com/lyric/pramadavanam-veendum" aria-label="Open next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </div>
+
+<dialog id="login" aria-labelledby="loginTitle">
+  <h2 id="loginTitle">Log in to save favourites</h2>
+  <p>Your favourite songs stay with your M3DB account, on any device.</p>
+  <a class="btn primary" href="https://m3db.com/user?destination=lyric/6034">Log in</a>
+  <a class="btn" href="https://m3db.com/user/register?destination=lyric/6034">Create an account</a>
+  <form method="dialog"><button class="btn">Not now</button></form>
+</dialog>
+
 <script>
 const $ = id => document.getElementById(id);
 const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } },
                 set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
 
-// text size
-let size = +store.get('size') || 1.25;
-const resize = d => { size = Math.min(2, Math.max(1, size + d)); document.documentElement.style.setProperty('--size', size + 'rem'); store.set('size', size) };
-resize(0); $('bigger').onclick = () => resize(.125); $('smaller').onclick = () => resize(-.125);
+// one button steps through three text sizes
+const sizes = [1.25, 1.5, 1.75];
+let step = +store.get('step') % sizes.length || 0;
+const apply = () => document.documentElement.style.setProperty('--size', sizes[step] + 'rem');
+apply(); $('sizeBtn').onclick = () => { step = (step + 1) % sizes.length; apply(); store.set('step', step) };
 
-// songbook
-const showSaved = on => { $('saveBtn').setAttribute('aria-pressed', on); $('saveBtn').textContent = on ? 'Saved' : 'Save'; $('book').hidden = !on };
-let saved = store.get('saved-6034') === '1'; showSaved(saved);
-$('saveBtn').onclick = () => { saved = !saved; store.set('saved-6034', saved ? '1' : '0'); showSaved(saved) };
+// the three dots follow the film row
+const reel = document.querySelector('.reel');
+reel.onscroll = () => {
+  const at = Math.round(reel.scrollLeft / (reel.scrollWidth - reel.clientWidth) * 2);
+  document.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i === at));
+};
+
+// favourites need an account: the mockup only shows the prompt
+$('favBtn').onclick = () => $('login').showModal();
 
 // share a line as a picture
 let line;
@@ -173,23 +255,18 @@ const wire = () => document.querySelectorAll('#lyrics span').forEach(s => {
   s.onclick = () => pick(s);
   s.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(s) } };
 });
+wire();
 
-// mockup only: the owner pastes the words; they stay in this browser
-const show = text => {
-  $('lyrics').replaceChildren(...text.trim().split(/\n\s*\n/).map(stanza => {
+// the words: one line per row, blank line between stanzas
+fetch('lyrics-6034.txt').then(r => r.ok ? r.text() : '').then(text => {
+  if (!text.trim() || text.trim().startsWith('<')) return;
+  $('lyrics').replaceChildren(...text.trim().split(/\r?\n\s*\r?\n/).map(stanza => {
     const p = document.createElement('p');
-    p.append(...stanza.split('\n').map(l => Object.assign(document.createElement('span'), { textContent: l.trim() })));
+    p.append(...stanza.split(/\r?\n/).map(l => Object.assign(document.createElement('span'), { textContent: l.trim() })));
     return p;
   }));
   line = null; $('shareBtn').hidden = true; wire();
-};
-$('paste').querySelector('button').onclick = () => {
-  const text = $('paste').querySelector('textarea').value;
-  if (!text.trim()) return;
-  store.set('lyrics-6034', text); show(text); $('paste').open = false;
-};
-const pasted = store.get('lyrics-6034');
-if (pasted) { $('paste').querySelector('textarea').value = pasted; show(pasted) } else wire();
+}).catch(() => {});
 $('shareBtn').onclick = async () => {
   await document.fonts.load('700 72px Manjari', line.textContent);
   const c = Object.assign(document.createElement('canvas'), { width: 1080, height: 1080 }), x = c.getContext('2d');
