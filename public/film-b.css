@@ -1,0 +1,24 @@
+/* trailer-first hero, in the portal's own style: pastel band, rounded pieces, people chips */
+.feature .wrap{display:block}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-bottom:16px}
+.head>div{flex:1;min-width:0}
+.head p{margin-top:2px}
+.mini{width:76px;height:110px;border-radius:12px;object-fit:cover;flex:none}
+.yearpill{display:inline-block;background:var(--lyric);color:var(--link);border-radius:999px;padding:2px 14px;margin-right:8px;font:700 .9375rem Verdana,sans-serif}
+.head .btn{width:100%}
+.screen .art{display:none}
+.screen .video{margin:0;background:#000}
+.feature .makers{margin-top:16px}
+.facts{list-style:none;display:grid;gap:8px;margin-top:12px}
+.facts li{display:flex;align-items:center;gap:16px;background:#fff;border-radius:16px;padding:12px 18px;line-height:1.45}
+.facts strong{font:700 2rem/1 Verdana,sans-serif;color:#765607;flex:none;min-width:44px;text-align:center}
+.facts small{display:block;font:.75rem Verdana,sans-serif;color:var(--soft);margin-top:2px}
+@media(min-width:900px){
+  .head .btn{width:auto}
+  .mini{display:none}
+  .screen{display:grid;grid-template-columns:265px minmax(0,1fr);gap:16px}
+  .screen .art{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:var(--r)}
+  .screen .play{aspect-ratio:2/1}
+  .screen .video{height:100%;aspect-ratio:auto}
+  .facts{grid-template-columns:1fr 1fr}
+}
