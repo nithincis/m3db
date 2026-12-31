@@ -76,3 +76,5 @@
 .movie main #details{display:block}
 /* this poster is 3:4, so keep its lettering uncropped */
 .stage .art[src="drishyam-2-poster.webp"]{aspect-ratio:3/4}
+/* colour code: blue marks a movie page */
+.movie .stage{border-top:10px solid var(--film)}
