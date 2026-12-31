@@ -65,9 +65,9 @@
   .quiet .records{grid-template-columns:1fr;gap:14px}
 }
 @media(max-width:899px){
-  /* songs stand in for the trailer, so they come straight after the title */
+  /* the hero song list is for wide screens only; phones have the song table below */
   .quiet .film-id{display:contents}
-  .quiet .tracks{order:1}
+  .quiet .tracks{display:none}
   .quiet .people,.quiet .records{order:2;margin-top:0}
   .quiet .art{width:min(52%,220px)}
   .quiet .fav{margin-top:-8px}
