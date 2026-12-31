@@ -29,11 +29,11 @@ document.querySelectorAll('[data-src]').forEach(el => fetch(el.dataset.src).then
 
 // phones: sections fold under their headings; people, story and songs start open
 const phone = matchMedia('(max-width: 899px)');
-const folds = [...document.querySelectorAll('.part')].map(part => {
+const folds = [...document.querySelectorAll('.part')].filter(p => !p.querySelector('h2.sr')).map(part => {
   const h = part.querySelector('h2'), b = document.createElement('button');
   b.type = 'button'; b.append(...h.childNodes); h.append(b);
   const set = open => { part.classList.toggle('shut', !open); b.setAttribute('aria-expanded', open); };
-  set(['details', 'actors', 'story', 'songs', 'awards', 'music', 'bio', 'stats'].includes(part.id) || location.hash === '#' + part.id);
+  set(['trailer', 'series', 'details', 'actors', 'story', 'songs', 'awards', 'music', 'bio', 'stats'].includes(part.id) || location.hash === '#' + part.id);
   b.onclick = () => set(part.classList.contains('shut'));
   return { part, b, set };
 });

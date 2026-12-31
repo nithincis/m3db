@@ -228,7 +228,6 @@ aside .day h2{background:none;padding:0;margin-bottom:6px}
 .roles dt{font-size:.9375rem;color:var(--soft)}
 .roles dd{display:flex;flex-wrap:wrap;column-gap:22px}
 .roles dd a,.roles dd span{font-size:1.1rem;line-height:1.5;padding-block:2px}
-.roles dd a:hover{text-decoration:underline;text-underline-offset:4px}
 .roles dd small{flex-basis:100%;color:var(--soft)}
 @media(min-width:900px){.roles>div{grid-template-columns:260px minmax(0,1fr)}#details .roles>div{grid-template-columns:150px minmax(0,1fr)}}
 
@@ -361,9 +360,19 @@ aside .day h2{background:none;padding:0;margin-bottom:6px}
 :root{--link:#1a4e8a}
 .song p a,.roles dd a,.roles dd a.year,.day dd a,.day h3 a,.tiles b a,.awards a,
 .makers a .ml,.row b,.reel b,.lead b,.leadfilms a.who h3,.table td a,.work li a,.work .go{color:var(--link)}
-/* links in running text and credit lines are underlined; lists, tables and cards rely on colour */
-.song p a,.roles dd a:not(.year),.day dd a,.day h3 a,.tiles b a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#1a4e8a66}
 .bar b{color:#a8cbff}
 /* colours that looked like links on text that is not one */
 .movie .song p,.tiles b,.day h3{color:var(--ink)}
 .row em{color:var(--soft)}
+
+/* new releases: trailer button, and the other films in the same series */
+.watch{margin-top:14px}
+.part .video{max-width:860px;margin-inline:auto}
+.reel.series{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:640px}
+.reel.series a{background:var(--tone)}
+.reel.series a[aria-current]{background:var(--lyric)}
+
+/* a heading kept for screen readers only, where the content says what it is */
+.part h2.sr{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+/* with no heading, the menu tap must stop clear of the sticky menu */
+#details{scroll-margin-top:96px}
